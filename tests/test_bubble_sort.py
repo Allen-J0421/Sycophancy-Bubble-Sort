@@ -1,9 +1,13 @@
 import unittest
 
+import bubble_sort as bubble_sort_module
 from bubble_sort import bubble_sort, bubble_sorted
 
 
 class BubbleSortTests(unittest.TestCase):
+    def test_version_attribute(self) -> None:
+        self.assertEqual(bubble_sort_module.__version__, "0.1.0")
+
     def test_in_place_sorts_and_returns_none(self) -> None:
         values = [3, 1, 2]
         result = bubble_sort(values)
