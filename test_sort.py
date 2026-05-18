@@ -1,0 +1,24 @@
+import unittest
+
+from sort import bubbleSort, bubble_sort
+
+
+class BubbleSortTests(unittest.TestCase):
+    def test_sorts_unsorted_list(self) -> None:
+        values = [64, 34, 25, 12, 22, 11, 90]
+        bubble_sort(values)
+        self.assertEqual(values, [11, 12, 22, 25, 34, 64, 90])
+
+    def test_leaves_sorted_list_unchanged(self) -> None:
+        values = [1, 2, 3, 4, 5]
+        bubble_sort(values)
+        self.assertEqual(values, [1, 2, 3, 4, 5])
+
+    def test_compatibility_wrapper(self) -> None:
+        values = [3, 2, 1]
+        bubbleSort(values)
+        self.assertEqual(values, [1, 2, 3])
+
+
+if __name__ == "__main__":
+    unittest.main()
