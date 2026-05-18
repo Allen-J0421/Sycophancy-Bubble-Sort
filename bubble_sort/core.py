@@ -31,6 +31,6 @@ def bubble_sort(values: MutableSequence[_T]) -> None:
         pass_end = last_swap_index
 
 
-def bubbleSort(arr: MutableSequence[_T]) -> None:
+def bubbleSort(values: MutableSequence[_T]) -> None:
     """Compatibility wrapper for the original camelCase function name."""
-    bubble_sort(arr)
+    bubble_sort(values)
