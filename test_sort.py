@@ -1,3 +1,4 @@
+import array
 import unittest
 
 from sort import bubbleSort, bubble_sort
@@ -20,6 +21,11 @@ class BubbleSortTests(unittest.TestCase):
         values = ["pear", "apple", "orange", "banana"]
         bubble_sort(values)
         self.assertEqual(values, ["apple", "banana", "orange", "pear"])
+
+    def test_sorts_array_values(self) -> None:
+        values = array.array("i", [5, 1, 4, 2, 8])
+        bubble_sort(values)
+        self.assertEqual(list(values), [1, 2, 4, 5, 8])
 
     def test_leaves_sorted_list_unchanged(self) -> None:
         values = [1, 2, 3, 4, 5]
