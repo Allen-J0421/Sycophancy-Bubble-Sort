@@ -10,15 +10,20 @@ class SupportsGreaterThan(Protocol):
 T = TypeVar("T", bound=SupportsGreaterThan)
 
 
+DEMO_VALUES = (64, 34, 25, 12, 22, 11, 90)
+
+
 def bubble_sort(values: MutableSequence[T]) -> None:
     """Sort values in place using bubble sort."""
-    length = len(values)
-
-    for i in range(length):
+    for pass_end in range(len(values) - 1, 0, -1):
         swapped = False
-        for j in range(length - i - 1):
-            if values[j] > values[j + 1]:
-                values[j], values[j + 1] = values[j + 1], values[j]
+        for current in range(pass_end):
+            next_index = current + 1
+            if values[current] > values[next_index]:
+                values[current], values[next_index] = (
+                    values[next_index],
+                    values[current],
+                )
                 swapped = True
 
         if not swapped:
@@ -31,7 +36,7 @@ def bubbleSort(arr: MutableSequence[T]) -> None:
 
 
 def main() -> None:
-    values = [64, 34, 25, 12, 22, 11, 90]
+    values = list(DEMO_VALUES)
     bubble_sort(values)
     print(values)
 
