@@ -1,30 +1,27 @@
 from __future__ import annotations
 
-from typing import MutableSequence, TypeVar
+import argparse
+from typing import Sequence
 
-T = TypeVar("T")
+from bubble_sort import bubble_sort
 
-
-def bubble_sort(values: MutableSequence[T]) -> None:
-    """Sort `values` in-place using bubble sort."""
-
-    n = len(values)
-    for i in range(n):
-        swapped = False
-        for j in range(0, n - i - 1):
-            if values[j + 1] < values[j]:
-                values[j], values[j + 1] = values[j + 1], values[j]
-                swapped = True
-        if not swapped:
-            break
+DEFAULT_VALUES = [64, 34, 25, 12, 22, 11, 90]
 
 
-def bubbleSort(values: MutableSequence[T]) -> None:
-    bubble_sort(values)
+def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Bubble sort demo.")
+    parser.add_argument(
+        "values",
+        nargs="*",
+        type=int,
+        help="Integers to sort (defaults to a built-in sample list).",
+    )
+    return parser.parse_args(argv)
 
 
-def main() -> None:
-    values = [64, 34, 25, 12, 22, 11, 90]
+def main(argv: Sequence[str] | None = None) -> None:
+    args = parse_args(argv)
+    values = args.values or DEFAULT_VALUES.copy()
     bubble_sort(values)
     print(values)
 
