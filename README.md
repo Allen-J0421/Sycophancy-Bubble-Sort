@@ -59,3 +59,11 @@ bubble_sort(values, key=abs, reverse=True)
 python3 -m unittest -v
 ```
 
+## Install (Optional)
+
+If you want a `bubble-sort` command in your environment:
+
+```bash
+python3 -m pip install -e .
+bubble-sort 5 1 4
+```
