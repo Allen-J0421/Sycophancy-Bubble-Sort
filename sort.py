@@ -15,8 +15,10 @@ DEMO_VALUES = (64, 34, 25, 12, 22, 11, 90)
 
 def bubble_sort(values: MutableSequence[T]) -> None:
     """Sort values in place using bubble sort."""
-    for pass_end in range(len(values) - 1, 0, -1):
-        swapped = False
+    pass_end = len(values) - 1
+
+    while pass_end > 0:
+        last_swap_index = 0
         for current in range(pass_end):
             next_index = current + 1
             if values[current] > values[next_index]:
@@ -24,10 +26,9 @@ def bubble_sort(values: MutableSequence[T]) -> None:
                     values[next_index],
                     values[current],
                 )
-                swapped = True
+                last_swap_index = current
 
-        if not swapped:
-            break
+        pass_end = last_swap_index
 
 
 def bubbleSort(arr: MutableSequence[T]) -> None:

@@ -29,6 +29,13 @@ class BubbleSortTest(unittest.TestCase):
 
         self.assertEqual(values, [1, 1, 2, 3, 3])
 
+    def test_sorts_reverse_ordered_values(self) -> None:
+        values = [5, 4, 3, 2, 1]
+
+        bubble_sort(values)
+
+        self.assertEqual(values, [1, 2, 3, 4, 5])
+
     def test_legacy_function_name_still_sorts(self) -> None:
         values = [2, 1]
 
