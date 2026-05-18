@@ -1,11 +1,13 @@
 import unittest
 
+import bubble_sort as bubble_sort_package
 import sort
-from sort import bubbleSort, bubble_sort
+from bubble_sort import bubbleSort, bubble_sort
 
 
 class BubbleSortTest(unittest.TestCase):
     def test_exports_public_sort_functions(self) -> None:
+        self.assertEqual(bubble_sort_package.__all__, ("bubble_sort", "bubbleSort"))
         self.assertEqual(sort.__all__, ("bubble_sort", "bubbleSort"))
 
     def test_sorts_values_in_place(self) -> None:
