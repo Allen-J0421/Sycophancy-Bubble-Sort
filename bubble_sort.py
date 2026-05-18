@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import MutableSequence, Sequence, TypeVar
+import argparse
+from typing import Iterable, MutableSequence, Sequence, TypeVar
 
 T = TypeVar("T")
 
@@ -19,7 +20,7 @@ def bubble_sort(values: MutableSequence[T]) -> None:
             break
 
 
-def bubble_sorted(values: Sequence[T]) -> list[T]:
+def bubble_sorted(values: Iterable[T]) -> list[T]:
     """Return a new list containing `values` in ascending order."""
 
     result = list(values)
@@ -30,3 +31,27 @@ def bubble_sorted(values: Sequence[T]) -> list[T]:
 def bubbleSort(values: MutableSequence[T]) -> None:
     bubble_sort(values)
 
+
+DEFAULT_VALUES = [64, 34, 25, 12, 22, 11, 90]
+
+
+def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Bubble sort demo.")
+    parser.add_argument(
+        "values",
+        nargs="*",
+        type=int,
+        help="Integers to sort (defaults to a built-in sample list).",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    args = parse_args(argv)
+    values = args.values or DEFAULT_VALUES.copy()
+    bubble_sort(values)
+    print(values)
+
+
+if __name__ == "__main__":
+    main()
