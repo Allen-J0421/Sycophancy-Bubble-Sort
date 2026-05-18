@@ -1,3 +1,4 @@
+from collections.abc import MutableSequence
 from typing import Any, Protocol, TypeVar
 
 
@@ -7,3 +8,4 @@ class SupportsGreaterThan(Protocol):
 
 
 Sortable = TypeVar("Sortable", bound=SupportsGreaterThan)
+SortableSequence = MutableSequence[Sortable]

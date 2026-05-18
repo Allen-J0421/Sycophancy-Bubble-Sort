@@ -1,13 +1,11 @@
-from collections.abc import MutableSequence
-
-from ._types import Sortable
+from ._types import SortableSequence
 
 
 __all__ = ("bubble_sort", "bubbleSort")
 
 
 def _swap_if_out_of_order(
-    values: MutableSequence[Sortable],
+    values: SortableSequence,
     left_index: int,
 ) -> bool:
     right_index = left_index + 1
@@ -21,7 +19,7 @@ def _swap_if_out_of_order(
     return False
 
 
-def bubble_sort(values: MutableSequence[Sortable]) -> None:
+def bubble_sort(values: SortableSequence) -> None:
     """Sort values in place using bubble sort."""
     pass_end = len(values) - 1
 
@@ -34,6 +32,6 @@ def bubble_sort(values: MutableSequence[Sortable]) -> None:
         pass_end = last_swap_index
 
 
-def bubbleSort(values: MutableSequence[Sortable]) -> None:
+def bubbleSort(values: SortableSequence) -> None:
     """Compatibility wrapper for the original camelCase function name."""
     bubble_sort(values)
