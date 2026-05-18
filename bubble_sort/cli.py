@@ -1,12 +1,20 @@
+import sys
+from collections.abc import Iterable
+from typing import Optional, TextIO
+
 from .core import bubble_sort
 from .defaults import DEMO_VALUES
 
 
-def _sorted_demo_values() -> list[int]:
-    values = list(DEMO_VALUES)
-    bubble_sort(values)
-    return values
+def _sorted_values(values: Iterable[int]) -> list[int]:
+    sorted_values = list(values)
+    bubble_sort(sorted_values)
+    return sorted_values
 
 
-def main() -> None:
-    print(_sorted_demo_values())
+def main(
+    values: Iterable[int] = DEMO_VALUES,
+    stream: Optional[TextIO] = None,
+) -> None:
+    output = sys.stdout if stream is None else stream
+    print(_sorted_values(values), file=output)

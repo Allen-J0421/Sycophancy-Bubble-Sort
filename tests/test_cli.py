@@ -1,6 +1,5 @@
 import io
 import unittest
-from contextlib import redirect_stdout
 
 from bubble_sort.cli import main
 from bubble_sort.defaults import DEMO_VALUES
@@ -11,7 +10,13 @@ class BubbleSortCliTest(unittest.TestCase):
         output = io.StringIO()
         expected = str(sorted(DEMO_VALUES))
 
-        with redirect_stdout(output):
-            main()
+        main(stream=output)
 
         self.assertEqual(output.getvalue().strip(), expected)
+
+    def test_main_sorts_supplied_values(self) -> None:
+        output = io.StringIO()
+
+        main(values=(3, 1, 2), stream=output)
+
+        self.assertEqual(output.getvalue().strip(), "[1, 2, 3]")
