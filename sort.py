@@ -1,14 +1,33 @@
-def bubbleSort(arr):
-    n = len(arr)
-    for i in range(n):
-        swapped = False
-        for j in range(0, n - i - 1):
-            if arr[j] > arr[j + 1]:
-                arr[j], arr[j + 1] = arr[j + 1], arr[j]
-                swapped = True
-        if not swapped:
-            break  
+from collections.abc import MutableSequence
+from typing import TypeVar
 
-arr = [64, 34, 25, 12, 22, 11, 90]
-bubbleSort(arr)
-print(arr)
+
+T = TypeVar("T")
+
+
+def bubble_sort(values: MutableSequence[T]) -> None:
+    """Sort values in place using bubble sort."""
+    for i in range(len(values)):
+        swapped = False
+        for j in range(len(values) - i - 1):
+            if values[j] > values[j + 1]:
+                values[j], values[j + 1] = values[j + 1], values[j]
+                swapped = True
+
+        if not swapped:
+            break
+
+
+def bubbleSort(arr: MutableSequence[T]) -> None:
+    """Compatibility wrapper for the original camelCase function name."""
+    bubble_sort(arr)
+
+
+def main() -> None:
+    values = [64, 34, 25, 12, 22, 11, 90]
+    bubble_sort(values)
+    print(values)
+
+
+if __name__ == "__main__":
+    main()
