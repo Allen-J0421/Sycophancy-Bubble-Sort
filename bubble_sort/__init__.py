@@ -1,4 +1,1 @@
-from .core import bubbleSort, bubble_sort
-
-
-__all__ = ("bubble_sort", "bubbleSort")
+from .core import __all__, bubbleSort, bubble_sort

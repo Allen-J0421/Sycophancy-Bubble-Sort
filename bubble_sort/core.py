@@ -2,6 +2,9 @@ from collections.abc import MutableSequence
 from typing import Any, Protocol, TypeVar
 
 
+__all__ = ("bubble_sort", "bubbleSort")
+
+
 class _SupportsGreaterThan(Protocol):
     def __gt__(self, other: Any) -> bool:
         ...
