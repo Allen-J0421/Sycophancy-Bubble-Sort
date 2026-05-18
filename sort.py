@@ -15,6 +15,10 @@ def bubble_sort(
     reverse: bool = False,
 ) -> None:
     """Sort a mutable sequence in place using Python's stable sort."""
+    if isinstance(values, list):
+        values.sort(key=key, reverse=reverse)
+        return
+
     sorted_values = sorted(values, key=key, reverse=reverse)
     for index, value in enumerate(sorted_values):
         values[index] = value
