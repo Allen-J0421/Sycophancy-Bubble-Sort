@@ -16,9 +16,27 @@ def bubble_sort(
 ) -> None:
     """Sort a mutable sequence in place using Python's stable sort."""
     if isinstance(values, list):
-        values.sort(key=key, reverse=reverse)
+        _sort_list_in_place(values, key=key, reverse=reverse)
         return
 
+    _sort_sequence_in_place(values, key=key, reverse=reverse)
+
+
+def _sort_list_in_place(
+    values: list[T],
+    *,
+    key: Callable[[T], object] | None,
+    reverse: bool,
+) -> None:
+    values.sort(key=key, reverse=reverse)
+
+
+def _sort_sequence_in_place(
+    values: MutableSequence[T],
+    *,
+    key: Callable[[T], object] | None,
+    reverse: bool,
+) -> None:
     sorted_values = sorted(values, key=key, reverse=reverse)
     for index, value in enumerate(sorted_values):
         values[index] = value
