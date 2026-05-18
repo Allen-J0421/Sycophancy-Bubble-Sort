@@ -1,9 +1,13 @@
 import unittest
 
+import sort
 from sort import bubbleSort, bubble_sort
 
 
 class BubbleSortTest(unittest.TestCase):
+    def test_exports_public_sort_functions(self) -> None:
+        self.assertEqual(sort.__all__, ("bubble_sort", "bubbleSort"))
+
     def test_sorts_values_in_place(self) -> None:
         values = [64, 34, 25, 12, 22, 11, 90]
 

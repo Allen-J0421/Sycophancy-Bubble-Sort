@@ -2,18 +2,21 @@ from collections.abc import MutableSequence
 from typing import Any, Protocol, TypeVar
 
 
-class SupportsGreaterThan(Protocol):
+__all__ = ("bubble_sort", "bubbleSort")
+
+
+class _SupportsGreaterThan(Protocol):
     def __gt__(self, other: Any) -> bool:
         ...
 
 
-T = TypeVar("T", bound=SupportsGreaterThan)
+_T = TypeVar("_T", bound=_SupportsGreaterThan)
 
 
-DEMO_VALUES = (64, 34, 25, 12, 22, 11, 90)
+_DEMO_VALUES = (64, 34, 25, 12, 22, 11, 90)
 
 
-def bubble_sort(values: MutableSequence[T]) -> None:
+def bubble_sort(values: MutableSequence[_T]) -> None:
     """Sort values in place using bubble sort."""
     pass_end = len(values) - 1
 
@@ -31,13 +34,13 @@ def bubble_sort(values: MutableSequence[T]) -> None:
         pass_end = last_swap_index
 
 
-def bubbleSort(arr: MutableSequence[T]) -> None:
+def bubbleSort(arr: MutableSequence[_T]) -> None:
     """Compatibility wrapper for the original camelCase function name."""
     bubble_sort(arr)
 
 
 def main() -> None:
-    values = list(DEMO_VALUES)
+    values = list(_DEMO_VALUES)
     bubble_sort(values)
     print(values)
 
