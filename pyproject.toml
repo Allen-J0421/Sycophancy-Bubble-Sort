@@ -17,3 +17,5 @@ where = ["."]
 include = ["bubble_sort*"]
 exclude = ["tests*"]
 
+[tool.setuptools.package-data]
+bubble_sort = ["py.typed"]
