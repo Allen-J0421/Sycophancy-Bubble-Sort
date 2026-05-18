@@ -19,15 +19,6 @@ def bubble_sort(
         values.sort(key=key, reverse=reverse)
         return
 
-    _sort_sequence_in_place(values, key=key, reverse=reverse)
-
-
-def _sort_sequence_in_place(
-    values: MutableSequence[T],
-    *,
-    key: Callable[[T], object] | None,
-    reverse: bool,
-) -> None:
     sorted_values = sorted(values, key=key, reverse=reverse)
     for index, value in enumerate(sorted_values):
         values[index] = value
