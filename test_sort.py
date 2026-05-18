@@ -22,6 +22,16 @@ class BubbleSortTests(unittest.TestCase):
         bubble_sort(values)
         self.assertEqual(values, ["apple", "banana", "orange", "pear"])
 
+    def test_sorts_with_key(self) -> None:
+        values = ["pear", "fig", "banana", "kiwi"]
+        bubble_sort(values, key=len)
+        self.assertEqual(values, ["fig", "pear", "kiwi", "banana"])
+
+    def test_sorts_in_reverse(self) -> None:
+        values = [1, 4, 2, 8, 5]
+        bubble_sort(values, reverse=True)
+        self.assertEqual(values, [8, 5, 4, 2, 1])
+
     def test_sorts_array_values(self) -> None:
         values = array.array("i", [5, 1, 4, 2, 8])
         bubble_sort(values)
