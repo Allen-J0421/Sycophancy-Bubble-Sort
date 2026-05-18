@@ -9,6 +9,13 @@ class BubbleSortTests(unittest.TestCase):
         bubble_sort(values)
         self.assertEqual(values, [11, 12, 22, 25, 34, 64, 90])
 
+    def test_handles_small_inputs(self) -> None:
+        for original in ([], [7]):
+            with self.subTest(original=original):
+                values = original.copy()
+                bubble_sort(values)
+                self.assertEqual(values, original)
+
     def test_sorts_strings(self) -> None:
         values = ["pear", "apple", "orange", "banana"]
         bubble_sort(values)

@@ -12,21 +12,21 @@ T = TypeVar("T", bound=SupportsGreaterThan)
 EXAMPLE_VALUES: list[int] = [64, 34, 25, 12, 22, 11, 90]
 
 
-def _bubble_pass(values: list[T], end: int) -> bool:
-    """Run one bubble-sort pass and report whether any swaps occurred."""
-    swapped = False
+def _bubble_pass(values: list[T], end: int) -> int:
+    """Run one bubble-sort pass and return the last swapped index."""
+    last_swap = 0
     for index in range(end):
         if values[index] > values[index + 1]:
             values[index], values[index + 1] = values[index + 1], values[index]
-            swapped = True
-    return swapped
+            last_swap = index + 1
+    return last_swap
 
 
 def bubble_sort(values: list[T]) -> None:
     """Sort a list of comparable values in place using bubble sort."""
-    for end in range(len(values) - 1, 0, -1):
-        if not _bubble_pass(values, end):
-            break
+    end = len(values) - 1
+    while end > 0:
+        end = _bubble_pass(values, end)
 
 
 def bubbleSort(arr: list[T]) -> None:
