@@ -1,15 +1,22 @@
 from collections.abc import MutableSequence
-from typing import TypeVar
+from typing import Any, Protocol, TypeVar
 
 
-T = TypeVar("T")
+class SupportsGreaterThan(Protocol):
+    def __gt__(self, other: Any) -> bool:
+        ...
+
+
+T = TypeVar("T", bound=SupportsGreaterThan)
 
 
 def bubble_sort(values: MutableSequence[T]) -> None:
     """Sort values in place using bubble sort."""
-    for i in range(len(values)):
+    length = len(values)
+
+    for i in range(length):
         swapped = False
-        for j in range(len(values) - i - 1):
+        for j in range(length - i - 1):
             if values[j] > values[j + 1]:
                 values[j], values[j + 1] = values[j + 1], values[j]
                 swapped = True
