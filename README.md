@@ -16,13 +16,6 @@ Reverse sort:
 python3 -m bubble_sort --reverse 5 1 4
 ```
 
-You can also run the wrapper scripts:
-
-```bash
-python3 sort.py 5 1 4
-python3 bubble_sort.py 5 1 4
-```
-
 ## Usage (Library)
 
 In-place sort:
