@@ -1,5 +1,5 @@
 from collections.abc import Callable, MutableSequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, TypeVar
 
 
@@ -9,15 +9,10 @@ T = TypeVar("T")
 EXAMPLE_VALUES: tuple[int, ...] = (64, 34, 25, 12, 22, 11, 90)
 
 
-@dataclass(slots=True)
+@dataclass(order=True, slots=True)
 class _DecoratedValue:
     sort_key: Any
-    value: Any
-
-    def __lt__(self, other: object) -> bool:
-        if not isinstance(other, _DecoratedValue):
-            return NotImplemented
-        return self.sort_key < other.sort_key
+    value: Any = field(compare=False)
 
 
 def _decorate_values(
