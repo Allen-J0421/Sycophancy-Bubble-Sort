@@ -2,7 +2,7 @@ import sys
 from collections.abc import Iterable
 from typing import Optional, TextIO
 
-from .core import bubble_sort
+from ._algorithm import bubble_sort
 from .defaults import DEMO_VALUES
 
 

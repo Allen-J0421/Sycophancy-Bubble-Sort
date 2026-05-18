@@ -1,1 +1,1 @@
-from .core import __all__, bubbleSort, bubble_sort
+from ._algorithm import __all__, bubbleSort, bubble_sort
