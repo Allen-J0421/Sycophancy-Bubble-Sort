@@ -1,7 +1,7 @@
 import array
 import unittest
 
-from sort import bubbleSort, bubble_sort
+from sort import bubble_sort
 
 
 class BubbleSortTests(unittest.TestCase):
@@ -54,11 +54,6 @@ class BubbleSortTests(unittest.TestCase):
         values = [1, 2, 3, 4, 5]
         bubble_sort(values)
         self.assertEqual(values, [1, 2, 3, 4, 5])
-
-    def test_compatibility_wrapper(self) -> None:
-        values = [3, 2, 1]
-        bubbleSort(values)
-        self.assertEqual(values, [1, 2, 3])
 
 
 if __name__ == "__main__":

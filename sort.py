@@ -49,9 +49,6 @@ def bubble_sort(
     _write_back(values, decorated_values)
 
 
-bubbleSort = bubble_sort
-
-
 def main() -> None:
     numbers = list(EXAMPLE_VALUES)
     bubble_sort(numbers)
