@@ -1,84 +1,70 @@
 from collections.abc import Callable, MutableSequence
-from typing import Any, Protocol, TypeVar, overload, cast
+from dataclasses import dataclass
+from typing import Any, TypeVar
 
 
-class SupportsLessThan(Protocol):
-    def __lt__(self, other: object) -> bool:
-        ...
-
-
-ComparableT = TypeVar("ComparableT", bound=SupportsLessThan)
 T = TypeVar("T")
-K = TypeVar("K", bound=SupportsLessThan)
 
 
 EXAMPLE_VALUES: tuple[int, ...] = (64, 34, 25, 12, 22, 11, 90)
 
 
-def _comparison_value(
-    value: Any,
-    key: Callable[[Any], SupportsLessThan] | None,
-) -> SupportsLessThan:
+@dataclass(slots=True)
+class _DecoratedValue:
+    sort_key: Any
+    value: Any
+
+    def __lt__(self, other: object) -> bool:
+        if not isinstance(other, _DecoratedValue):
+            return NotImplemented
+        return self.sort_key < other.sort_key
+
+
+def _decorate_values(
+    values: MutableSequence[T],
+    key: Callable[[T], Any] | None,
+) -> list[_DecoratedValue]:
     if key is None:
-        return cast(SupportsLessThan, value)
-    return key(value)
+        return [_DecoratedValue(value, value) for value in values]
+    return [_DecoratedValue(key(value), value) for value in values]
 
 
-def _bubble_pass(
-    values: MutableSequence[Any],
-    end: int,
-    *,
-    key: Callable[[Any], SupportsLessThan] | None,
-    reverse: bool,
-) -> int:
+def _bubble_pass(values: list[_DecoratedValue], end: int, *, reverse: bool) -> int:
     """Run one bubble-sort pass and return the last swapped index."""
     last_swap = 0
     for index in range(end):
-        left_value = _comparison_value(values[index], key)
-        right_value = _comparison_value(values[index + 1], key)
+        left_value = values[index]
+        right_value = values[index + 1]
         should_swap = left_value < right_value if reverse else right_value < left_value
         if should_swap:
-            values[index], values[index + 1] = values[index + 1], values[index]
+            values[index], values[index + 1] = right_value, left_value
             last_swap = index + 1
     return last_swap
 
 
-@overload
-def bubble_sort(
-    values: MutableSequence[ComparableT],
-    *,
-    key: None = None,
-    reverse: bool = False,
-) -> None:
-    ...
+def _write_back(values: MutableSequence[T], sorted_values: list[_DecoratedValue]) -> None:
+    for index, item in enumerate(sorted_values):
+        values[index] = item.value
 
 
-@overload
 def bubble_sort(
     values: MutableSequence[T],
     *,
-    key: Callable[[T], K],
-    reverse: bool = False,
-) -> None:
-    ...
-
-
-def bubble_sort(
-    values: MutableSequence[Any],
-    *,
-    key: Callable[[Any], SupportsLessThan] | None = None,
+    key: Callable[[T], Any] | None = None,
     reverse: bool = False,
 ) -> None:
     """Sort a mutable sequence in place using bubble sort."""
-    end = len(values) - 1
+    decorated_values = _decorate_values(values, key)
+    end = len(decorated_values) - 1
     while end > 0:
-        end = _bubble_pass(values, end, key=key, reverse=reverse)
+        end = _bubble_pass(decorated_values, end, reverse=reverse)
+    _write_back(values, decorated_values)
 
 
 def bubbleSort(
-    arr: MutableSequence[Any],
+    arr: MutableSequence[T],
     *,
-    key: Callable[[Any], SupportsLessThan] | None = None,
+    key: Callable[[T], Any] | None = None,
     reverse: bool = False,
 ) -> None:
     """Backward-compatible wrapper for the original API."""

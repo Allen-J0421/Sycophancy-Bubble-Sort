@@ -27,6 +27,19 @@ class BubbleSortTests(unittest.TestCase):
         bubble_sort(values, key=len)
         self.assertEqual(values, ["fig", "pear", "kiwi", "banana"])
 
+    def test_sorts_unorderable_values_with_key(self) -> None:
+        values = [
+            {"group": 2, "name": "pear"},
+            {"group": 1, "name": "apple"},
+            {"group": 2, "name": "banana"},
+            {"group": 1, "name": "kiwi"},
+        ]
+        bubble_sort(values, key=lambda item: item["group"])
+        self.assertEqual(
+            [item["name"] for item in values],
+            ["apple", "kiwi", "pear", "banana"],
+        )
+
     def test_sorts_in_reverse(self) -> None:
         values = [1, 4, 2, 8, 5]
         bubble_sort(values, reverse=True)
